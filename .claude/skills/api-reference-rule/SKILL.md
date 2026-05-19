@@ -23,7 +23,7 @@ description: 사내 API Reference 및 API Response 작성 규칙. Spring Boot �
 
 ## 작업 절차
 
-API를 새로 만들거나 리뷰할 때 이 순서로 진행한다.
+아래 섹션 번호(1~7)는 OpenAPI 문서 구조 순서(info → server → operations → schemas)를 따른다. 실제 코드는 다음 순서로 작성한다.
 
 1. **경로 설계** — [server / API Path 규칙](#2-server--api-path-규칙)으로 URL·경로 파라미터·쿼리 파라미터 네이밍 확정
 2. **DTO(스키마) 작성** — [components.schemas (DTO)](#5-componentsschemas-dto)로 요청/응답 DTO 클래스를 분리하고 `@Schema` 부착
@@ -193,7 +193,7 @@ public ResponseEntity<String> health() { ... }
 | example | 권장 | `@Schema(example=...)`. |
 | format | 해당 시 필수 | `@Schema(format="date-time"\|"email"\|"uuid")`. |
 | enum | 해당 시 필수 | enum 타입으로 표현하거나 `@Schema(allowableValues=...)`. |
-| nullable | 사용 금지 | `nullable=true` 쓰지 말 것. OpenAPI 3.1 출력에서 `type: ["string","null"]` 배열로 표현되도록 한다. |
+| nullable | 사용 금지 | `nullable=true` 쓰지 말 것. OpenAPI 3.1 출력에서 `type: ["string","null"]` 배열로 표현되도록 한다. 어노테이션 레벨에서 어떻게 자동 변환되는지는 `spring-mapping.md`의 "5. nullable 처리 (OpenAPI 3.1)" 참고. |
 | required | 필수 속성 명시 | `@Schema(requiredMode = Schema.RequiredMode.REQUIRED)` 또는 클래스 레벨 `requiredProperties`. Bean Validation(`@NotNull` 등)과 일관되게. |
 
 ```java
@@ -256,7 +256,7 @@ public class UserDto1a2b3c { // 해시성 이름
 ```json
 { "code": 400, "message": "..." }
 ```
-공통 에러 응답은 `@RestControllerAdvice` + 공통 `@ApiResponse` 합성 어노테이션으로 빼서 재사용한다.
+공통 에러 응답은 `@RestControllerAdvice` + 공통 `@ApiResponse` 합성 어노테이션으로 빼서 재사용한다. 구체적인 합성 어노테이션 작성 예시는 `spring-mapping.md`의 "3. 공통 에러 응답 재사용" 참고.
 
 ### HTTP Status Code Description (RFC 9110 기준 통일)
 `@ApiResponse`의 `description`은 상태 코드 숫자와 함께 의미를 적되, 표준 문구를 통일해 사용한다.
