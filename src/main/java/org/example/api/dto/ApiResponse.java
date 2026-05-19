@@ -1,0 +1,29 @@
+package org.example.api.dto;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import io.swagger.v3.oas.annotations.media.Schema;
+
+@Schema(description = "JSend 포맷 공통 응답 바디")
+@JsonInclude(JsonInclude.Include.NON_NULL)
+public record ApiResponse<T>(
+        @Schema(description = "응답 데이터 페이로드. 2xx 응답에서 필수, 그 외에는 생략될 수 있다.")
+        T data,
+
+        @Schema(description = "HTTP 상태 코드", example = "200")
+        Integer code,
+
+        @Schema(description = "응답 메시지", example = "OK")
+        String message
+) {
+    public static <T> ApiResponse<T> ok(T data) {
+        return new ApiResponse<>(data, 200, "OK");
+    }
+
+    public static <T> ApiResponse<T> created(T data) {
+        return new ApiResponse<>(data, 201, "Created");
+    }
+
+    public static ApiResponse<Void> error(int code, String message) {
+        return new ApiResponse<>(null, code, message);
+    }
+}
