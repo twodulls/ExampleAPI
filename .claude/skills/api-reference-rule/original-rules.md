@@ -1,7 +1,7 @@
 # 원문 규칙 (API Reference 작성 Rule / API Response 작성 Rule)
 
 > Rule Version: 1.0 / OpenAPI specification v3.1.0
-> 이 문서는 사내 규칙 PDF의 원문을 보존한 것이다. SKILL.md는 이 규칙을 Spring Boot 어노테이션 작성으로 옮긴 것이므로, 규칙의 원래 의도가 모호할 때 이 문서를 참조한다.
+> 이 문서는 사내 규칙 PDF의 원문(OpenAPI YAML 전제)을 보존한 것이다. SKILL.md는 이 규칙의 스택 무관 요약이고, references/{stack}.md는 스택별 코드 매핑이다. 규칙의 원래 의도가 모호할 때 이 문서를 참조한다.
 
 ## 목차
 - [API Reference 작성 Rule](#api-reference-작성-rule)
@@ -207,11 +207,14 @@ security:
 ### Response Body (4xx, 5xx)
 ```json
 {
+  "data": {
+    ...
+  },
   "code": "4xx or 5xx",
   "message": "XXXXX"
 }
 ```
-- data 없이 code와 message로 구성한다.
+- 4xx, 5xx의 경우 data 는 optional 이다.
 
 ### Response data 공통사항
 - id, name과 같이 여러 도메인에서 비슷하게 사용되는 값들은 도메인에 맞게 사용하지 않고, 일반적인 id, name으로 설정한다.

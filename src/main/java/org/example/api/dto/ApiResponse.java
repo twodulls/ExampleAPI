@@ -26,4 +26,9 @@ public record ApiResponse<T>(
     public static ApiResponse<Void> error(int code, String message) {
         return new ApiResponse<>(null, code, message);
     }
+
+    // 4xx/5xx에서 data는 optional (SKILL.md §6) — 검증 오류 상세 등 부가 정보가 필요할 때 사용.
+    public static <T> ApiResponse<T> error(int code, String message, T data) {
+        return new ApiResponse<>(data, code, message);
+    }
 }

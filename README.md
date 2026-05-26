@@ -112,9 +112,13 @@
 { "data": [], "code": 200, "message": "OK" }
 ```
 
-**에러 (4xx · 5xx) — `data` 필드 생략**
+**에러 (4xx · 5xx) — `data`는 optional**
 ```json
-{ "code": 404, "message": "tutorial not found: 999" }
+{ "code": 404, "message": "Not Found" }
+```
+검증 실패처럼 부가 정보가 있으면 `data`에 담는다.
+```json
+{ "data": { "title": "must not be blank" }, "code": 400, "message": "Bad Request" }
 ```
 
 **삭제 성공 (204)** — 본문 없음.
@@ -161,7 +165,7 @@ src/main/java/org/example/api/
 │   └── TutorialController.java       # 튜토리얼 REST API
 ├── docs/                             # springdoc 문서 전용 타입
 │   ├── CommonApiErrorResponses.java  # 400/401/500 합성 어노테이션
-│   ├── ErrorApiResponse.java         # 에러 응답 스키마 (data 없음)
+│   ├── ErrorApiResponse.java         # 에러 응답 스키마 (data optional)
 │   ├── TutorialApiResponse.java      # 단건 응답 스키마
 │   └── TutorialListApiResponse.java  # 목록 응답 스키마
 ├── dto/
